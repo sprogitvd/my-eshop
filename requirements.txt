@@ -3,7 +3,7 @@ autopep8==1.5.7
 certifi==2022.6.15
 charset-normalizer==2.1.0
 dj-database-url==3.0.1
-Django==4.2.30
+Django==3.2.6
 django-cors-headers==3.8.0
 djangorestframework==3.12.4
 djangorestframework-simplejwt==5.0.0
