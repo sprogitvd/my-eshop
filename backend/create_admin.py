@@ -1,6 +1,5 @@
 import os
 import django
-from django.db import IntegrityError
 
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'backend.settings')
 django.setup()
@@ -8,31 +7,34 @@ django.setup()
 from django.contrib.auth import get_user_model
 User = get_user_model()
 
-username = os.environ.get('DJANGO_SUPERUSER_USERNAME', 'admin')
-email = os.environ.get('DJANGO_SUPERUSER_EMAIL', 'admin@example.com')
-password = os.environ.get('DJANGO_SUPERUSER_PASSWORD', '123456')
+# خواندن مقادیر از محیط و حذف فاصله‌های اضافی
+username = os.environ.get('DJANGO_SUPERUSER_USERNAME', 'admin').strip()
+email = os.environ.get('DJANGO_SUPERUSER_EMAIL', 'admin@example.com').strip()
+password = os.environ.get('DJANGO_SUPERUSER_PASSWORD', '123456').strip()
 
-try:
-    # اگر کاربر با این نام کاربری وجود داشته باشد، آپدیت می‌شود. در غیر این صورت ساخته می‌شود.
-    user, created = User.objects.update_or_create(
-        username=username,
-        defaults={
-            'email': email,
-            'is_staff': True,
-            'is_superuser': True,
-            'is_active': True,
-        }
-    )
-    user.set_password(password)
-    user.save()
-    print(f"[OK] Admin user '{username}' created/updated successfully.")
-except IntegrityError:
-    # اگر خطای تکراری بودن ایمیل داد، کاربر را با ایمیل پیدا کرده و نام کاربری را اصلاح می‌کنیم
-    user = User.objects.get(email=email)
-    user.username = username
-    user.set_password(password)
-    user.is_staff = True
-    user.is_superuser = True
-    user.is_active = True
-    user.save()
-    print(f"[OK] Admin user updated via email fallback.")
+print("=========================================")
+print(f"Attempting to create/update admin with:")
+print(f"Username: '{username}'")
+print(f"Email: '{email}'")
+print(f"Password: '{password}'")
+print("=========================================")
+
+# آپدیت یا ساخت کاربر
+user, created = User.objects.update_or_create(
+    username=username,
+    defaults={
+        'email': email,
+        'is_staff': True,
+        'is_superuser': True,
+        'is_active': True,
+    }
+)
+
+# تنظیم اجباری رمز عبور
+user.set_password(password)
+user.save()
+
+if created:
+    print(f"✅ New superuser '{username}' created successfully.")
+else:
+    print(f"✅ Existing user '{username}' updated with new password and staff permissions.")
