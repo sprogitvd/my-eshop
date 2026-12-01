@@ -47,7 +47,7 @@ INSTALLED_APPS = [
 
     # my apps
     'base.apps.BaseConfig',
-
+     'storages',
 
 ]
 
@@ -211,3 +211,34 @@ SIMPLE_JWT = {
     "SLIDING_TOKEN_OBTAIN_SERIALIZER": "rest_framework_simplejwt.serializers.TokenObtainSlidingSerializer",
     "SLIDING_TOKEN_REFRESH_SERIALIZER": "rest_framework_simplejwt.serializers.TokenRefreshSlidingSerializer",
 }
+
+
+
+# خواندن اطلاعات از محیط (که در Render تنظیم می‌کنیم)
+AWS_ACCESS_KEY_ID = os.environ.get('SUPABASE_S3_ACCESS_KEY_ID')
+AWS_SECRET_ACCESS_KEY = os.environ.get('SUPABASE_S3_SECRET_ACCESS_KEY')
+AWS_STORAGE_BUCKET_NAME = os.environ.get('SUPABASE_S3_BUCKET_NAME', 'media')
+AWS_S3_ENDPOINT_URL = os.environ.get('SUPABASE_S3_ENDPOINT_URL')
+AWS_S3_REGION_NAME = os.environ.get('SUPABASE_S3_REGION_NAME')
+
+STORAGES = {
+    "default": {
+        "BACKEND": "storages.backends.s3boto3.S3Boto3Storage",
+        "OPTIONS": {
+            "access_key": AWS_ACCESS_KEY_ID,
+            "secret_key": AWS_SECRET_ACCESS_KEY,
+            "bucket_name": AWS_STORAGE_BUCKET_NAME,
+            "endpoint_url": AWS_S3_ENDPOINT_URL,
+            "region_name": AWS_S3_REGION_NAME,
+            "file_overwrite": False,
+            "querystring_auth": False,  # برای باکت عمومی
+            "addressing_style": "path", # بسیار مهم برای Supabase
+        },
+    },
+    "staticfiles": {
+        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+    },
+}
+
+# تنظیم آدرس URL برای عکس‌ها
+MEDIA_URL = f"https://{AWS_S3_ENDPOINT_URL.split('//')[1].split('/')[0]}/storage/v1/object/public/{AWS_STORAGE_BUCKET_NAME}/"
