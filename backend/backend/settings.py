@@ -221,24 +221,24 @@ AWS_STORAGE_BUCKET_NAME = os.environ.get('SUPABASE_S3_BUCKET_NAME', 'media')
 AWS_S3_ENDPOINT_URL = os.environ.get('SUPABASE_S3_ENDPOINT_URL')
 AWS_S3_REGION_NAME = os.environ.get('SUPABASE_S3_REGION_NAME')
 
-STORAGES = {
-    "default": {
-        "BACKEND": "storages.backends.s3boto3.S3Boto3Storage",
-        "OPTIONS": {
-            "access_key": AWS_ACCESS_KEY_ID,
-            "secret_key": AWS_SECRET_ACCESS_KEY,
-            "bucket_name": AWS_STORAGE_BUCKET_NAME,
-            "endpoint_url": AWS_S3_ENDPOINT_URL,
-            "region_name": AWS_S3_REGION_NAME,
-            "file_overwrite": False,
-            "querystring_auth": False,  # برای باکت عمومی
-            "addressing_style": "path", # بسیار مهم برای Supabase
-        },
-    },
-    "staticfiles": {
-        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
-    },
-}
+# --- تنظیمات Supabase Storage برای جنگو 3.2 ---
 
-# تنظیم آدرس URL برای عکس‌ها
+# این خط به جنگو 3.2 می‌گوید که برای فایل‌های مدیا از Supabase استفاده کند
+DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
+
+# تنظیمات S3 (مقادیر از Environment Variables در Render خوانده می‌شوند)
+AWS_ACCESS_KEY_ID = os.environ.get('SUPABASE_S3_ACCESS_KEY_ID')
+AWS_SECRET_ACCESS_KEY = os.environ.get('SUPABASE_S3_SECRET_ACCESS_KEY')
+AWS_STORAGE_BUCKET_NAME = os.environ.get('SUPABASE_S3_BUCKET_NAME', 'media')
+AWS_S3_ENDPOINT_URL = os.environ.get('SUPABASE_S3_ENDPOINT_URL')
+AWS_S3_REGION_NAME = os.environ.get('SUPABASE_S3_REGION_NAME')
+
+# تنظیمات مهم برای اتصال پایدار به Supabase
+AWS_S3_FILE_OVERWRITE = False
+AWS_QUERYSTRING_AUTH = False
+AWS_S3_ADDRESSING_STYLE = 'path'  # این خط برای Supabase حیاتی است
+AWS_S3_TIMEOUT = 30               # جلوگیری از خطای Timeout
+AWS_S3_MAX_RETRIES = 3            # تلاش مجدد در صورت قطعی شبکه
+
+# بازنویسی آدرس URL عکس‌ها برای Supabase
 MEDIA_URL = f"https://{AWS_S3_ENDPOINT_URL.split('//')[1].split('/')[0]}/storage/v1/object/public/{AWS_STORAGE_BUCKET_NAME}/"
