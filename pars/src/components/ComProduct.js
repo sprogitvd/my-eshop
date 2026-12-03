@@ -11,10 +11,10 @@ function ComProduct({ product }) {
     <Card className="my-3 p-3 rounded">
       <Link to={`/product/${product._id}`}>
         <Image
-          src={`${baseURL}${product.image}`} // ← اضافه کردن آدرس بک‌اند به ابتدای عکس
-          alt={product.name}
-          fluid
-        />
+        src={product.image && product.image.startsWith('http') ? product.image : `${process.env.REACT_APP_API_BASE_URL || 'http://127.0.0.1:8000'}${product.image}`}
+        alt={product.name}
+        fluid
+      />
       </Link>
       <Card.Body>
         <Link to={`/product/${product._id}`}>

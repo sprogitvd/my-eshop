@@ -6,7 +6,7 @@ import Message from '../components/Message'
 import { Link } from 'react-router-dom'
 
 
-function CartScreen({match, location, history}) {
+function CartScreen({match, location, history, product}) {
     const productId =  match.params.id
     const qty = location.search ? Number( location.search.split("=")[1]) : 1
     const dispatch= useDispatch()
@@ -45,7 +45,11 @@ function CartScreen({match, location, history}) {
                     <ListGroup.Item key={item.product}>
                         <Row>
                             <Col md={2}>
-                                <Image src={`${process.env.REACT_APP_API_BASE_URL || 'http://127.0.0.1:8000'}${item.image}`} alt={item.name} fluid />
+                                <Image
+                                src={product.image && product.image.startsWith('http') ? product.image : `${process.env.REACT_APP_API_BASE_URL || 'http://127.0.0.1:8000'}${product.image}`}
+                                alt={product.name}
+                                fluid
+                                />
                             </Col>
 
                             <Col md={3}>
