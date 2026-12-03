@@ -224,6 +224,7 @@ SIMPLE_JWT = {
 
 # --- تنظیمات Supabase Storage مخصوص جنگو 3.2 ---
 DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
+AWS_S3_CUSTOM_DOMAIN = 'mptatbpiozqumbluykon.supabase.co/storage/v1/object/public/media'
 
 AWS_ACCESS_KEY_ID = os.environ.get('SUPABASE_S3_ACCESS_KEY_ID')
 AWS_SECRET_ACCESS_KEY = os.environ.get('SUPABASE_S3_SECRET_ACCESS_KEY')
@@ -239,5 +240,6 @@ AWS_QUERYSTRING_AUTH = False
 AWS_S3_TIMEOUT = 30
 AWS_S3_MAX_RETRIES = 3
 
-# تنظیم آدرس URL عکس‌ها
-MEDIA_URL = f"https://{AWS_S3_ENDPOINT_URL.split('//')[1].split('/')[0]}/storage/v1/object/public/{AWS_STORAGE_BUCKET_NAME}/"
+
+# آدرس دقیق و استاندارد برای نمایش عکس‌ها در Supabase
+MEDIA_URL = "https://mptatbpiozqumbluykon.supabase.co/storage/v1/object/public/media/"
