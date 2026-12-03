@@ -9,20 +9,30 @@ import axios from 'axios'
 const baseURL = process.env.REACT_APP_API_BASE_URL || 'http://127.0.0.1:8000'
 
 export const addToCart = (id, qty) => async (dispatch, getState) => {
-  // اضافه کردن baseURL به ابتدای آدرس
-  const { data } = await axios.get(`${baseURL}/api/v1/products/${id}/`)
-  dispatch({
-    type: CART_ADD_ITEM,
-    payload: {
-      product: data._id,
-      name: data.name,
-      image: data.image,
-      price: data.price,
-      countInStock: data.countInStock,
-      qty,
-    },
-  })
-  localStorage.setItem('cartItems', JSON.stringify(getState().cart.cartItems))
+  try {
+    const { data } = await axios.get(`${baseURL}/api/v1/products/${id}/`)
+    
+    // بررسی می‌کنیم که آیا دیتای محصول درست دریافت شده است یا خیر
+    if (!data || !data._id) {
+        console.error("Product data is invalid or missing");
+        return;
+    }
+
+    dispatch({
+      type: CART_ADD_ITEM,
+      payload: {
+        product: data._id,
+        name: data.name,
+        image: data.image,
+        price: data.price,
+        countInStock: data.countInStock,
+        qty,
+      },
+    })
+    localStorage.setItem('cartItems', JSON.stringify(getState().cart.cartItems))
+  } catch (error) {
+    console.error("Error adding to cart:", error)
+  }
 }
 
 export const removeFromCart = (id) => (dispatch, getState) => {

@@ -6,7 +6,7 @@ import Message from '../components/Message'
 import { Link } from 'react-router-dom'
 
 
-function CartScreen({match, location, history, product}) {
+function CartScreen({match, location, history, product, baseURL}) {
     const productId =  match.params.id
     const qty = location.search ? Number( location.search.split("=")[1]) : 1
     const dispatch= useDispatch()
@@ -41,52 +41,40 @@ function CartScreen({match, location, history, product}) {
             <Message variant='info' text='Your cart is empty!'/>
         ) : (
             <ListGroup variant='flush'>
-                {cartItems.map(item => (
+                {cartItems.map((item) => (
+                // این شرط بررسی می‌کند اگر آیتم وجود نداشت یا عکس نداشت، آن را نادیده بگیرد
+                item && item.image ? (
                     <ListGroup.Item key={item.product}>
                         <Row>
                             <Col md={2}>
-                                <Image
-                                src={product.image && product.image.startsWith('http') ? product.image : `${process.env.REACT_APP_API_BASE_URL || 'http://127.0.0.1:8000'}${product.image}`}
-                                alt={product.name}
-                                fluid
-                                />
+                            <Image src={item.image && item.image.startsWith('http') ? item.image : `${baseURL}${item.image}`} alt={item.name} fluid rounded />
                             </Col>
-
                             <Col md={3}>
                                 <Link to={`/product/${item.product}`}>{item.name}</Link>
                             </Col>
-
+                            <Col md={2}>${item.price}</Col>
                             <Col md={2}>
-                                ${item.price}
+                                <Form.Control
+                                    as="select"
+                                    value={item.qty}
+                                    onChange={(e) => dispatch(addToCart(item.product, Number(e.target.value)))}
+                                >
+                                    {[...Array(item.countInStock).keys()].map((x) => (
+                                        <option key={x + 1} value={x + 1}>
+                                            {x + 1}
+                                        </option>
+                                    ))}
+                                </Form.Control>
                             </Col>
-
-                            <Col md={3}>
-                                <Form.Control 
-                                as= "select" 
-                                value={item.qty} 
-                                onChange={(e) => dispatch(addToCart(item.product, Number(e.target.value)))}>
-                                    {
-                                        [...Array(item.countInStock).keys()].map((x) => (
-                                            /* کلید رو +1 کن و مقدار رو هم +یک کن */
-                                            <option key={x+1} value={x+1}>
-                                                {x+1}  {/* اعداد + یک میشن و چاپ میشن */}
-                                            </option>
-                                        )) 
-                                    }
-                                </Form.Control>    
-                            </Col>
-
                             <Col md={1}>
-                                <Button 
-                                type='button' 
-                                variant='light' 
-                                onClick={()=> removeFromCartHandler(item.product)}>
+                                <Button type='button' variant='light' onClick={() => removeFromCartHandler(item.product)}>
                                     <i className='fas fa-trash'></i>
                                 </Button>
                             </Col>
                         </Row>
                     </ListGroup.Item>
-                ))}
+                ): null
+           ))}
             </ListGroup>
         ) }
       </Col>
