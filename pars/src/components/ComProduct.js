@@ -23,7 +23,11 @@ function ComProduct({ product }) {
           </Card.Title>
         </Link>
         <Card.Text as="div">
-          <Rating value={product.rating} text={`${product.numReviews} reviews`} />
+          <Rating 
+          value={product.rating || 0} 
+          text={`${product.numReviews} reviews`} 
+          color='#f8e825' 
+          />
         </Card.Text>
         <Card.Text as="h3">${product.price}</Card.Text>
       </Card.Body>
