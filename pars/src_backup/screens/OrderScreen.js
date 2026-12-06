@@ -10,6 +10,18 @@ import axiosInstance from '../utils/axiosInstance'
 
 
 
+const getImageUrl = (img) => {
+  if (!img) return '';
+  const imgStr = String(img).trim(); // trim فاصله‌های اضافی را پاک می‌کند
+  if (imgStr.startsWith('http://') || imgStr.startsWith('https://')) {
+    return imgStr;
+  }
+  const base = process.env.REACT_APP_API_BASE_URL || 'http://127.0.0.1:8000';
+  return `${base}${imgStr.startsWith('/') ? '' : '/'}${imgStr}`;
+};
+
+
+
 function OrderScreen({ match }) {
   const orderId = match.params.id
   const dispatch = useDispatch()
@@ -126,11 +138,7 @@ function OrderScreen({ match }) {
                         <ListGroup.Item>
                           <Row>
                             <Col md={2} className='my-auto'>
-                              <Image
-                              src={item.image && String(item.image).startsWith('http') ? item.image : `${process.env.REACT_APP_API_BASE_URL || 'http://127.0.0.1:8000'}${item.image}`}
-                              alt={item.name}
-                              fluid
-                            />
+                              <Image src={getImageUrl(item.image)} alt={item.name} fluid />
                             </Col>
                             <Col className='my-auto'>
                               <Link to={`/product/${item.product}`}>{item.name}</Link>
