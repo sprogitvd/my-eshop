@@ -1,6 +1,6 @@
 import React from 'react'
 
-function Rating({value, color, text}) {
+function Rating({ value, color = '#f8e825', text }) {
   return (
     <div className='rating'>
       <span>
