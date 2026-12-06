@@ -21,7 +21,11 @@ function ComProduct({product}) {
               </Link>
 
               <Card.Text as="div" className='my-3'>
-                  <Rating value={product.rating} text={`${product.numReviews} reviews`} color={"#F8E825"} />
+                  <Rating 
+                  value={product.rating} 
+                  text={`${product.numReviews} reviews`} 
+                  color='#f8e825'  // <-- این خط را اضافه کنید
+                />
               </Card.Text>
 
               <Card.Text as="h5">
