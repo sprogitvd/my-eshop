@@ -8,6 +8,12 @@ import { useSelector, useDispatch } from 'react-redux'
 import { createOrder } from '../actions/orderActions'
 import { ORDER_CREATE_RESET } from '../constants/orderConstants'
 
+const getImageUrl = (image) => {
+  if (!image) return '';
+  if (image.startsWith('http://') || image.startsWith('https://')) return image;
+  const baseURL = process.env.REACT_APP_API_BASE_URL || 'http://127.0.0.1:8000';
+  return `${baseURL}${image.startsWith('/') ? '' : '/'}${image}`;
+};
 
 function PlaceOrderScreen({ history }) {
 
@@ -84,7 +90,7 @@ function PlaceOrderScreen({ history }) {
                                                 <ListGroup.Item key={item.product}>
                                                     <Row>
                                                         <Col md={2} className='my-auto'>
-                                                            <Image src={`${process.env.REACT_APP_API_BASE_URL || 'http://127.0.0.1:8000'}${item.image}`} alt={item.name} fluid />
+                                                            <Image src={getImageUrl(item.image)} alt={item.name} fluid />
                                                         </Col>
                                                         <Col className='my-auto'>
                                                             <Link to={`/product/${item.product}`}>{item.name}</Link>
