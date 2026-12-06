@@ -28,7 +28,7 @@ function HomeScreen() {
   
   return (
     <div>
-        <h1>Latest products</h1>
+        <h1>WEB TEST SUCCESS</h1>
         {loading ? <Loader/>
           : error ? <Message variant='danger' text={error} />
 
